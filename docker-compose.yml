@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+  # ==========================================
+  # Main Application
+  # ==========================================
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: neuroquery-app
+    ports:
+      - "5000:5000"
+    env_file: .env
+    volumes:
+      # Mount data directory for document ingestion
+      - ./data:/app/data
+      # Mount models directory for persistence
+      - ./models:/app/models
+      # Mount logs for monitoring
+      - ./logs:/app/logs
+    restart: unless-stopped
+    networks:
+      - neuroquery-network
+    deploy:
+      resources:
+        limits:
+          cpus: '4'
+          memory: 8G
+        reservations:
+          cpus: '2'
+          memory: 4G
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ==========================================
+  # Indexing Service (Optional - Run separately)
+  # ==========================================
+  indexer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: neuroquery-indexer
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+    profiles:
+      - indexing
+    networks:
+      - neuroquery-network
+    command: ["python", "store_index.py"]
+
+networks:
+  neuroquery-network:
+    driver: bridge
+
+volumes:
+  data:
+  models:
+  logs:

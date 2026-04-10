@@ -1,0 +1,32 @@
+# Core dependencies for NeuroQuery AI
+python-dotenv>=1.0.0
+langchain>=0.1.0
+langchain-core>=0.1.0
+langchain-community>=0.0.10
+langchain-pinecone>=0.0.1
+langchain-huggingface>=0.0.1
+langchain-text-splitters>=0.0.1
+langchain-openai>=0.0.5
+langchain-anthropic>=0.1.1
+
+# Vector Database
+pinecone-client>=3.0.0
+
+# Document Processing
+PyMuPDF>=1.23.0
+unstructured>=0.10.0
+python-docx>=1.0.0
+
+# Embeddings
+sentence-transformers>=2.2.2
+
+# Local LLM Inference
+ctransformers>=0.2.27
+
+# Web Framework
+flask>=3.0.0
+gunicorn>=21.2.0
+
+# Utilities
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
